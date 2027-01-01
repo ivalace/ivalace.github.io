@@ -8,6 +8,10 @@
 
 ## Games
 
+_Kōhi Café_, 2027
+
+- On Itch.io: https://hazy-glow-games.itch.io/kohi-cafe
+
 _Thorge_, 2026
 
 - On Itch.io: https://hazy-glow-games.itch.io/thorge
