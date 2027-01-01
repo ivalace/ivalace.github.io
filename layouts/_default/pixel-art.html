@@ -38,7 +38,8 @@
                data-title="{{ if and $project (not (hasPrefix $art.title $project)) }}{{ $project }} · {{ end }}{{ $art.title }}"
                style="--size: {{ $art.width | default .Width }}px; --small: {{ $art.small | default $art.width | default .Width }}px">
                 <span class="pixel-label">{{ $art.title }}</span>
-                <img class="pixel-preview" src="{{ .RelPermalink }}" alt="{{ $art.alt }}" loading="lazy" width="{{ .Width }}" height="{{ .Height }}" data-unit="{{ $art.pixelwidth | default .Width }}">
+                {{/* Keep the intrinsic ratio even if the stylesheet is unavailable. */}}
+                <img class="pixel-preview" src="{{ .RelPermalink }}" alt="{{ $art.alt }}" loading="lazy" width="{{ .Width }}" height="{{ .Height }}" style="height:auto" data-unit="{{ $art.pixelwidth | default .Width }}">
             </a>
             {{ else }}
                 {{ errorf "Missing Pixel Art image %s" .image }}
@@ -60,5 +61,5 @@
         </dialog>
     </article>
 </div>
-<script src="{{ "js/pixel-art.js" | relURL }}" defer></script>
+<script src="{{ "js/pixel-art.js" | relURL }}?v={{ substr (sha256 (readFile "static/js/pixel-art.js")) 0 12 }}" defer></script>
 {{ end }}

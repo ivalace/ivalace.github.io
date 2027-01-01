@@ -16,7 +16,7 @@
     {{ end }}
 
     {{ partial "style.html" . }}
-    <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}?v={{ substr (sha256 (readFile "static/css/custom.css")) 0 12 }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
     <meta charset="utf-8">
