@@ -30,7 +30,7 @@
             <h4>{{ .Params.list.name }}</h4>
                 <ul>
                 {{ range .Params.list.items }}
-                    <li>{{ . }}</li>
+                    <li>{{ . | markdownify }}</li>
                 {{ end }}
                 </ul>
             </section>
