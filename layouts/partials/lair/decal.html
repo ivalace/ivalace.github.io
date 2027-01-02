@@ -1,0 +1,11 @@
+{{- /* Pick a corner sticker by subject, with a star for new pages. */ -}}
+{{- $decals := dict
+    "about" "sprite strawberry" "hire-me" "sticker coffee" "contact" "sticker notes"
+    "characters" "sticker lucky-cat" "locations" "sprite fuji" "items-and-vegetation" "sticker leaf"
+    "races-creatures" "sprite frog" "creative-cauldron" "sticker bubble" "writing-within-limits" "sticker file"
+    "accelerate" "sticker bolt" "looking-to-the-new-year" "sticker snowman"
+    "a-very-late-october-recap" "sprite pumpkin" "i-survived-tgs" "sticker controller"
+    "patreon-launch" "sticker cookie" "august-update" "sticker sun"
+    "game-of-thrones" "sticker television" "the-last-of-us-pt-2" "sticker cassette"
+    "where-did-all-the-aliens-go" "sticker saucer" -}}
+<i class="decal {{ index $decals . | default "sticker star" }}" aria-hidden="true"></i>

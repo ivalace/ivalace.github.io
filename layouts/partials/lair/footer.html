@@ -1,0 +1,12 @@
+<footer class="shell"><span>© {{ now.Year }} Ivy Lee</span><a href="/index.xml">RSS</a></footer>
+<dialog id="archive" class="pane" aria-labelledby="archive-title">
+    <h2 id="archive-title"><i class="sprite news" aria-hidden="true"></i>Blog archive<button aria-label="Close archive" autofocus>×</button></h2>
+    <div class="inside">
+        <ul class="postlist">
+            {{ range where .Site.RegularPages "Section" "posts" }}
+            <li><a href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time><span>{{ .Title }}</span></a></li>
+            {{ end }}
+        </ul>
+        <div class="archive-nav"><a href="/posts/">All posts →</a><a href="/tags/">Browse tags →</a></div>
+    </div>
+</dialog>

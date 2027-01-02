@@ -1,0 +1,2 @@
+{{- $items := dict "fiction" "sticker file" "games" "sticker controller" "game-resources" "sticker bulb" "novels" "sprite trophy" "nonfiction" "sticker ticket" "journalism" "sticker camera" "blogs" "sprite news" "hire-me" "sticker case" "featured-works" "sticker star-icon" -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ with index $items .Anchor }}<i class="heading-icon {{ . }}" aria-hidden="true"></i>{{ end }}{{ .Text | safeHTML }}</h{{ .Level }}>

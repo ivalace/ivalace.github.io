@@ -1,305 +1,42 @@
-@import url('https://fonts.googleapis.com/css?family=Open+Sans:300,700|Quattrocento:700');
-
-body {
-    font-family: 'Open Sans', sans-serif;
-    font-weight: lighter;
-    background: white;
-    overflow: hidden;
+/* Presentation only. The original Ink player owns choices, saves, and the theme. */
+@font-face{font-family:Ken;src:url(../lair/kenpixel.ttf) format("truetype");font-display:swap}
+*{box-sizing:border-box}
+body{
+    --paper:#fffdf9;--ink:#512e58;--line:#ac679f;--link:#873582;--bar:#ffe4f4;
+    --choice:#bdfbed;--hover:#fff2ad;--muted:#846183;--dot:#f9e3ee;
+    margin:0;background:var(--paper);color:var(--ink);overflow:hidden;
+    font:16px/1.7 Verdana,Geneva,sans-serif;
 }
-
-@media screen and (prefers-reduced-motion: no-preference) {
-    body.switched {
-        transition: color 0.6s, background-color 0.6s;
-    }
+body.dark{
+    --paper:#2d2040;--ink:#fff5e3;--line:#bc87cc;--link:#ffc3ec;--bar:#453263;
+    --choice:#244e5a;--hover:#673764;--muted:#d6c4e3;--dot:#422f53;
 }
-
-h1,
-h2 {
-    text-align: center;
-    font-family: "Quattrocento", Georgia, 'Times New Roman', Times, serif;
-    margin: 0;
-    padding: 0;
-}
-
-h1 {
-    font-size: 30pt;
-    margin-bottom: 10px;
-}
-
-h2 {
-    font-size: 14pt;
-    font-style: italic;
-    font-family: sans-serif;
-    font-weight: lighter;
-    color: #BBB;
-}
-
-.header {
-    padding-top: 3em;
-    padding-bottom: 3em;
-}
-
-/*
-  Built-in class:
-    # author: Name
-*/
-.byline {
-    font-style: italic;
-}
-
-.written-in-ink {
-    z-index: 3;
-    font-size: 9pt;
-    font-family: sans-serif;
-    text-align: center;
-    font-weight: 700;
-    position: fixed;
-    display: block;
-    width: 100%;
-    background: white;
-    margin: 0;
-    padding-top: 6px;
-    padding-bottom: 6px;
-    height: 14px;
-    top: 0;
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-    .written-in-ink {
-        transition: color 0.6s, background 0.6s;
-    }
-}
-
-/* 
-  Enables <iframe> support work on itch.io when using mobile iOS
-*/
-.outerContainer {
-    position: absolute;
-    display: block;
-    margin: 0;
-    padding: 0;
-    -webkit-overflow-scrolling: touch;
-    overflow: scroll;
-    overflow-x: hidden;
-    height: 100%;
-    width: 100%;
-    top: 0;
-    left: 0;
-    margin-top: 24px;
-    background-size: cover;
-    background-repeat: no-repeat;
-}
-
-@media screen and (max-width: 980px) {
-    .outerContainer {
-        margin-top: 44px;
-        background-size: cover;
-        background-repeat: no-repeat;
-    }
-}
-
-.container {
-    display: block;
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 4em 20px;
-    background: white;
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-    .switched .container {
-        transition: background-color 0.6s;
-    }
-}
-
-p {
-    font-size: 13pt;
-    color: #888;
-    line-height: 1.7em;
-    font-weight: lighter;
-}
-
-a {
-    font-weight: 700;
-    color: #b97c2c;
-    font-family: sans-serif;
-    text-decoration: none;
-}
-
-.unclickable {
-    font-weight: 700;
-    color: #4f3411;
-    font-family: sans-serif;
-    text-decoration: none;
-    cursor: not-allowed;
-}
-
-a:hover {
-    color: black;
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-    a {
-        transition: color 0.6s;
-    }
-
-    a:hover {
-        transition: color 0.1s;
-    }
-}
-
-strong {
-    color: black;
-    font-weight: bold;
-}
-
-img {
-    display: block;
-    margin: 0 auto;
-    max-width: 100%;
-}
-
-.container .hide {
-    opacity: 0.0;
-}
-
-.container .invisible {
-    display: none;
-}
-
-.container>* {
-    opacity: 1.0;
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-    .container>* {
-        transition: opacity 1.0s;
-    }
-}
-
-/*
-  Class applied to all choices
-  (Will always appear inside <p> element by default.)
-*/
-.choice {
-    text-align: center;
-    line-height: 1.7em;
-}
-
-/* 
-  Class applied to first choice
-*/
-:not(.choice)+.choice {
-    padding-top: 1em;
-}
-
-/*
-  Class applied to choice links
-*/
-.choice a, .choice span {
-    font-size: 15pt;
-}
-
-/* 
-  Built-in class:
-    The End # CLASS: end
-*/
-.end {
-    text-align: center;
-    font-weight: bold;
-    color: black;
-    padding-top: 20px;
-    padding-bottom: 20px;
-}
-
-#controls {
-    z-index: 4;
-    font-size: 9pt;
-    text-align: center;
-    padding-bottom: 6px;
-    position: fixed;
-    right: 14px;
-    top: 4px;
-    user-select: none;
-    background: white;
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-    #controls {
-        transition: color 0.6s, background 0.6s;
-    }
-}
-
-#controls [disabled] {
-    color: #ccc;
-}
-
-#controls>*:not(:last-child):after {
-    content: " | ";
-}
-
-@media screen and (max-width: 980px) {
-    #controls {
-        z-index: 2;
-        padding-top: 24px;
-        top: 0;
-        left: 0;
-        right: 0;
-    }
-}
-
-/* 
-  Dark Theme (Added in Inky 0.10.0)
-    # theme: dark
-*/
-
-body.dark {
-    background: black;
-    color: white;
-}
-
-.dark h2 {
-    color: #666;
-}
-
-.dark .container {
-    background: black;
-}
-
-.dark .written-in-ink {
-    background: black;
-}
-
-.dark a {
-    color: #cc8f1a;
-}
-.dark .unclickable{
-    color: #c4af87;
-    cursor:not-allowed;
-}
-
-.dark a:hover {
-    color: white;
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-    .dark a {
-        transition: color 0.6s;
-    }
-}
-
-.dark strong {
-    color: white;
-}
-
-.dark #controls [disabled] {
-    color: #444;
-}
-
-.dark .end {
-    color: white;
-}
-
-.dark #controls {
-    background: black;
+a{font-weight:bold;color:var(--link);text-underline-offset:3px}
+a:hover{background:var(--hover)}
+a:focus-visible{outline:2px dashed var(--link);outline-offset:2px}
+.written-in-ink,#controls{position:fixed;top:0;z-index:1;height:38px;margin:0;padding:7px 12px;background:var(--bar);border-bottom:2px solid var(--line);font-size:13px}
+.written-in-ink{left:0;width:100%;letter-spacing:.04em}
+#controls{right:0;display:flex;gap:13px}
+#controls [disabled],.unclickable{color:var(--muted);cursor:not-allowed;text-decoration:none}
+.outerContainer{position:absolute;inset:38px 0 0;overflow:auto;background:radial-gradient(var(--dot) 1px,transparent 1.5px) 0 0/14px 14px}
+.container{max-width:680px;margin:auto;padding:26px 32px 80px;background:var(--paper);min-height:100%;overflow-wrap:anywhere}
+.header{text-align:center;padding:12px 0 20px;border-bottom:2px dotted var(--line);margin-bottom:20px}
+h1{font:24px/1.4 Ken,monospace;letter-spacing:-.045em;margin:0}
+.byline{font-size:15px;font-weight:normal;margin:4px 0}
+.byline:empty{display:none}
+.header:before{content:"";display:block;width:36px;height:56px;image-rendering:pixelated;margin:0 auto 14px;background:url(../pixel-art/Kohi-Cafe/Kohi-Stickers.png) -46px -68px / 1280px 960px}
+img{display:block;margin:auto;max-width:100%;height:auto}
+.container .invisible{display:none}
+.container .hide{opacity:0}
+.choice,.end{text-align:center;font-weight:bold}
+.choice a,.choice span{display:block;padding:9px 14px;border:2px solid var(--line);border-radius:3px;background:var(--choice);text-decoration:none;color:var(--ink)}
+.choice a:hover{background:var(--hover)}
+@media(prefers-reduced-motion:no-preference){.container>*{transition:opacity .7s}}
+@media(max-width:490px){
+    .written-in-ink{height:64px;text-align:center}
+    #controls{top:27px;left:0;justify-content:center}
+    .outerContainer{top:65px}
+    .container{padding:14px 14px 50px}
+    h1{font-size:20px}
+    body{font-size:15px}
 }

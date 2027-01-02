@@ -1,0 +1,17 @@
+<section class="pane currently">
+    <h2><i class="sticker clock" aria-hidden="true"></i>Currently</h2>
+    <div class="inside">
+        <dl>
+        {{ range $i, $item := after 1 (.Site.GetPage "/welcome-header").Params.list.items }}
+            {{ $parts := split $item ": " }}
+            <dt><i class="sticker {{ index (slice "bulb" "file" "controller") $i }}"></i>{{ index $parts 0 }}</dt>
+            <dd>{{ delimit (after 1 $parts) ": " }}</dd>
+        {{ end }}
+        </dl>
+        <div class="sticker-cluster" aria-hidden="true">
+            <i class="sticker decal tv"></i>
+            <i class="sticker decal star"></i>
+            <i class="sticker decal battery"></i>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,26 @@
+<aside class="pane links">
+    <h2><i class="sticker magnet" aria-hidden="true"></i>Links
+        {{ if not .IsHome }}<button class="toggle-links" aria-label="Toggle links" aria-controls="site-links" aria-expanded="false" hidden></button>{{ end }}
+    </h2>
+    <i class="sprite decal sparkle-mug" aria-hidden="true"></i>
+    <div class="inside" id="site-links">
+        <nav aria-label="Explore">
+            {{ if not .IsHome }}<a href="/"><i class="sprite black-cat" aria-hidden="true"></i>Home</a>{{ end }}
+            <a href="/about/"><i class="sticker bow"></i>About me</a>
+            <a href="/hire-me/"><i class="sticker case"></i>Work with me</a>
+            <a href="/IvyLee_CV.pdf"><i class="sticker file"></i>My CV</a>
+            <a href="/hoard/"><i class="sticker key"></i>Lore Hoard</a>
+            <a href="/contact/"><i class="sticker phone" aria-hidden="true"></i>Contact</a>
+        </nav>
+        <h3>Elsewhere</h3>
+        <nav aria-label="Elsewhere">
+            <a href="https://www.patreon.com/cw/Ivalace"><img src="/social-icons/patreon.svg" alt="">Patreon</a>
+            <a href="https://mastodon.gamedev.place/@ivalace" rel="me"><img src="/social-icons/mastodon.svg" alt="">Mastodon</a>
+            <a href="https://bsky.app/profile/ivalace.bsky.social" rel="me"><img src="/social-icons/bluesky.svg" alt="">Bluesky</a>
+        </nav>
+        <button class="cat" title="Pet the cat" aria-label="Pet the sleeping cat">
+            <span aria-hidden="true">z<small>z</small></span>
+            <svg aria-hidden="true"><use href="#star"/></svg>
+        </button>
+    </div>
+</aside>

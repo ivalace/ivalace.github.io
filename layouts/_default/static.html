@@ -1,10 +1,1 @@
-{{ define "main" }}
-<div id="single-post">
-    <article>
-        <h2>{{ .Title }}</h2>
-        <div id="full-content">
-            {{ .Content }}
-        </div>
-    </article>
-</div>
-{{ end }}
+{{ define "main" }}{{ partial "lair/article.html" . }}{{ end }}

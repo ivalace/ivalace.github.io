@@ -1,0 +1,31 @@
+{{ $tags := eq .Kind "taxonomy" }}
+{{ $term := eq .Kind "term" }}
+<section class="pane paper directory">
+    <h2>{{ partial "lair/icon.html" (cond $tags "tags" (.Data.Term | default "posts")) }}{{ if eq .Section "posts" }}Blog archive{{ else }}{{ .Title }}{{ end }}</h2>
+    <i class="sticker decal notes" aria-hidden="true"></i>
+    <div class="inside">
+        {{ if $tags }}
+        <nav class="shelves" aria-label="{{ .Title }}">
+            {{ range .Pages }}
+            <a href="{{ .RelPermalink }}">{{ partial "lair/icon.html" .Data.Term }}{{ .LinkTitle }} ({{ len .Pages }})</a>
+            {{ else }}
+            <a href="/posts/"><i class="sprite news"></i>All posts →</a>
+            {{ end }}
+        </nav>
+        {{ else }}
+        <ul class="entries">
+            {{ range .Pages.ByDate.Reverse }}
+            <li>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                <p>{{ .Summary | plainify | truncate 155 }}</p>
+            </li>
+            {{ end }}
+        </ul>
+        {{ end }}
+        <div class="archive-nav">
+            {{ if or $term $tags }}<a href="/posts/">All posts →</a>{{ end }}
+            {{ if ne .RelPermalink "/tags/" }}<a href="/tags/">Browse tags →</a>{{ end }}
+        </div>
+    </div>
+</section>

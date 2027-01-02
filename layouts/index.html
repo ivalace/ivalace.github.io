@@ -1,131 +1,53 @@
 {{ define "main" }}
-    {{ if .IsTranslated }}
-    <nav class="languages links">
-        <ul>
-        {{ range .Translations }}
-        <li>
-            <a href="{{ .RelPermalink }}">{{ or (.Language.LanguageName) (.Language.Lang) }}</a>
-        </li>
-        {{ end }}
-        </ul>
-    </nav>
-    {{ end }}
-    <div id="content">
-    {{ partial "profile-sidebar.html" . }}
-    <main>
-        <article id="top" class="clearfix">
-            {{ with .Site.GetPage "section" "/welcome-header/_index.md" }}
-            <section>
-            <div class="img-right">
-                <img src="{{ .Params.image }}">
-            </div>
-            <div>
-            <h1>{{ .Params.title }}</h1>
-            {{ range .Params.intro }}
-                <p>{{ . }}</p>
-            {{ end }}
-            </div>
-            </section>
-            <section>
-            <h4>{{ .Params.list.name }}</h4>
-                <ul>
-                {{ range .Params.list.items }}
-                    <li>{{ . | markdownify }}</li>
-                {{ end }}
-                </ul>
-            </section>
-            {{ end }}
-        </article>
-    {{ $limit := index (index .Site.Params "read-more") "length-limit" }}
-    {{ $pages := where .Site.RegularPages "Section" "posts" }}
-    {{ range $index, $page := (.Paginate $pages (or (index .Site.Params "posts-per-page") 5)).Pages }}
-        <article id="post-{{ $index }}">
-            {{- if (index .Params "table-of-contents") }}
-            <button id="post-toc-btn-{{ $index }}" class="dropbox-btn" onclick="toggleDropbox('post-toc-{{ $index }}')" >☰</button>
-            <div id="post-toc-{{ $index }}" class="dropbox-content table-of-contents float">
-                {{ partial "toc.html" $page }}
-            </div>
-            {{ end }}
-            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-            {{ $tags := $page.Params.tags }}
-            tags:
-            {{ range $index, $tag := .Params.tags }}
-            <a href="{{ relLangURL (printf "/tags/%s" $tag) }}">{{ $tag }}</a>{{ if ne $index (sub ($tags | len) 1) }},{{ end }}
-            {{ end }}
-            <div class="post-header">
-                @{{ $page.Params.author }} <span class="timestamp">{{ $page.Date.Format "02/01/2006" }}</span>
-            </div>
-            <p>{{ .Summary }}</p>
-            {{ with index $page.Params "title-images" }}
-            <div class="photosetx2">
-                {{ range first 2 . }}
-                <a href="{{ . }}" target="_blank"><img src="{{ . }}"></a>
-                {{ end }}
-            </div>
-            {{ end }}
-            <div class="post-content readmore">
-                <!-- subtracting one because of how truncate works -->
-                {{ if gt (sub (len (( $page.ContentWithoutSummary | safeHTML) | plainify)) 1) $limit }}
-                <div class="text-content">
-                {{- $truncated := ((.ContentWithoutSummary | safeHTML) | truncate $limit) -}}
-                {{- $button := printf `<span class="read-more-btn" onclick="toggleReadMore('post-%d')">%s</span>` $index ((index .Site.Params "read-more").text.more) -}}
-                {{- $truncated | replaceRE "</p>$" (printf " %s</p>" $button) | safeHTML -}}
+<main class="shell layout">
+    {{ $home := .Site.GetPage "/welcome-header" }}
+    {{ $posts := where .Site.RegularPages "Section" "posts" }}
+    {{ $gallery := .Site.GetPage "/pixel-art" }}
+    <div class="highlights">
+        <section class="pane welcome">
+            <h2>Welcome!<span class="lives" aria-hidden="true">{{ range seq 3 }}<svg><use href="#heart"/></svg>{{ end }}</span></h2>
+            <div class="inside">
+                <div class="intro">
+                    {{ $heading := split $home.Params.title " · " }}
+                    <h3>{{ index $heading 0 }}<span>{{ index $heading 1 }}</span></h3>
+                    {{ with .Site.GetPage "/sidebar/bio" }}{{ .Content }}{{ end }}
+                    <a class="cta" href="/hire-me/"><i class="sticker case" aria-hidden="true"></i>Work with me<span aria-hidden="true">▸</span></a>
                 </div>
-                <div class="full-content" style="display:none;">
-                {{- $full := ($page.ContentWithoutSummary | safeHTML) -}}
-                {{- $lessBtn := printf `<span class="read-more-btn" onclick="toggleReadMore('post-%d')">%s</span>` $index ((index .Site.Params "read-more").text.less) -}}
-                {{- $full | replaceRE "</p>$" (printf " %s</p>" $lessBtn) | safeHTML -}}
+            </div>
+            <i class="sticker decal lucky-cat" aria-hidden="true"></i>
+            <i class="sticker decal leaf" aria-hidden="true"></i>
+        </section>
+        <section class="pane games">
+            <h2>Games I’ve made</h2>
+            <i class="sticker decal controller" aria-hidden="true"></i>
+            <div class="inside">
+                <p>with the <a href="https://hazyglow.games/">Hazy Glow Games collective</a></p>
+                <div class="shelf">
+                    <a href="https://hazy-glow-games.itch.io/thorge">
+                        <span class="cover thorge"><img src="{{ ($gallery.Resources.GetMatch "Thorge/Thorge-Title.gif").RelPermalink }}" width="128" height="128" alt=""></span>
+                        <strong>Thorge ↗</strong>
+                    </a>
+                    <a href="https://hazy-glow-games.itch.io/kohi-cafe">
+                        <span class="cover cafe"></span>
+                        <strong>Kōhi Café ↗</strong>
+                    </a>
                 </div>
-                {{ else }}
-                <div class="full-content">{{ $page.ContentWithoutSummary | safeHTML }}</div>
-                {{ end }}
             </div>
-            {{ with index $page.Params "ending-images" }}
-            <div class="photosetx3">
-                {{ range first 3 . }}
-                <a href="{{ . }}" target="_blank"><img src="{{ . }}"></a>
+        </section>
+    </div>
+    {{ partial "lair/links.html" . }}
+    {{ partial "lair/currently.html" . }}
+    <section class="pane latest" id="posts">
+        <h2><i class="sticker file" aria-hidden="true"></i>Latest posts<a class="more" href="/posts/" data-archive>All posts →</a></h2>
+        <div class="inside">
+            <ul class="postlist">
+                {{ range $i, $post := first 3 $posts }}
+                <li><a href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time><span>{{ .Title }}</span>{{ if not $i }}<b>NEW</b>{{ end }}</a></li>
                 {{ end }}
-            </div>
-            {{ end }}
-        </article>
-    {{ end }}
-    {{ template "_internal/pagination.html" . }}
-    <script>
-    window.addEventListener('click', e => {
-        let dropboxs = document.getElementsByClassName("dropbox-content");
-        let dropbox_btns = document.getElementsByClassName("dropbox-btn");
-
-        if (dropbox_btns.namedItem(e.target.id) != null) return;
-
-        if(dropboxs.namedItem(e.target.id) == null) {
-            for (let i = 0; i < dropboxs.length; i++) {
-                dropboxs[i].removeAttribute("visible");
-            }
-        }
-    }, true)
-
-    function toggleReadMore(id) {
-        var post = document.getElementById(id)
-        var fullContent = post.getElementsByClassName("full-content")[0];
-        var btnText = post.getElementsByClassName("read-more-btn")[0];
-        var textContent = post.getElementsByClassName("text-content")[0];
-
-        if (fullContent.style.display === "none") {
-            textContent.style.display = "none";
-            fullContent.style.display = "inline";
-            btnText.innerHTML = {{ (index .Site.Params "read-more").text.less }};
-        } else {
-            textContent.style.display = "inline";
-            fullContent.style.display = "none";
-            btnText.innerHTML = {{ (index .Site.Params "read-more").text.more }};
-        }
-    }
-
-    function toggleDropbox(id) {
-        let dropbox = document.getElementById(id);
-
-        dropbox.toggleAttribute("visible");
-    }
-    </script>
-    </main>
+            </ul>
+        </div>
+        <i class="sticker decal cake" aria-hidden="true"></i>
+    </section>
+    {{ partial "lair/pick.html" . }}
+</main>
 {{ end }}

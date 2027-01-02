@@ -1,0 +1,20 @@
+<aside class="rail">
+    {{ if and .IsPage .Fragments.Headings }}
+        <section class="pane contents">
+            <h2><i class="sticker file" aria-hidden="true"></i>On this page</h2>
+            <div class="inside">{{ .TableOfContents }}<a class="up" href="#top">↑ Back to top</a></div>
+        </section>
+    {{ else if or (eq .Section "posts") (eq .Kind "term") }}
+        <section class="pane contents">
+            <h2><i class="sticker star-icon" aria-hidden="true"></i>Tags</h2>
+            <div class="inside">
+            {{ range .Site.Taxonomies.tags.ByCount }}
+                <a class="topic" href="{{ .Page.RelPermalink }}">{{ partial "lair/icon.html" .Name }}{{ .Page.Title }}</a>
+            {{ end }}
+            </div>
+        </section>
+    {{ else }}
+        {{ partial "lair/currently.html" . }}
+    {{ end }}
+    {{ if not (and .IsPage .Fragments.Headings) }}{{ partial "lair/pick.html" . }}{{ end }}
+</aside>

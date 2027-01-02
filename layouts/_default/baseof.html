@@ -1,47 +1,43 @@
-<!DOCTYPE html>
-<html lang="{{ .Site.Language }}">
-
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
 <head>
-    <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
-    <link rel="canonical" href="{{ .Site.BaseURL }}">
-
-    {{ with .Site.Params.favicon }}
-    <link rel="icon" href="{{ . }}">
-    {{ end }}
-
-    <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Summary }}{{ end }}">
-
-    {{ if isset .Params "tags" }}
-        <meta name="keywords" content="{{ with .Params.tags }}{{ delimit . ", " }}{{ end }}">
-    {{ end }}
-
-    {{ partial "style.html" . }}
-    <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}?v={{ substr (sha256 (readFile "static/css/custom.css")) 0 12 }}">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="index, follow">
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="{{ if hugo.IsProduction }}index, follow{{ else }}noindex{{ end }}">
+    <title>{{ if .IsHome }}{{ .Site.Title }} · Ivy Lee{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ .Description | default (.Summary | plainify | truncate 160) }}">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="icon" href="/favicon.png">
     {{ partial "opengraph.html" . }}
     {{ partial "twitter_cards.html" . }}
+    {{ if eq .Layout "pixel-art" }}
+        <link rel="stylesheet" href="/css/custom.css?v={{ substr (sha256 (readFile "static/css/custom.css")) 0 12 }}">
+    {{ end }}
+    <link rel="stylesheet" href="/lair/home.css?v={{ substr (sha256 (readFile "static/lair/home.css")) 0 12 }}">
+    {{ if not .IsHome }}
+        <link rel="stylesheet" href="/lair/pages.css?v={{ substr (sha256 (readFile "static/lair/pages.css")) 0 12 }}">
+    {{ end }}
+    <script src="/lair/desk.js?v={{ substr (sha256 (readFile "static/lair/desk.js")) 0 12 }}" defer></script>
 </head>
-
-<body>
-    <header>
-        <h1 id="{{ .Site.Title }}"><a href="{{ absLangURL "/" }}">{{ .Site.Title }}</a></h1>
-        {{ partial "site-navigation.html" . }}
-    </header>
-    <main>
-        {{ if not .IsHome }}
-        <div id="content" class="inner-page-layout">
-            {{ partial "profile-sidebar.html" . }}
-            <div class="page-content">
-        {{ end }}
+<body id="top">
+    {{ partial "lair/effects.html" . }}
+    {{ partial "lair/mast.html" . }}
+    {{ if .IsHome }}
         {{ block "main" . }}{{ end }}
-        {{ if .Param "nextprev" }}{{ partial "nextprev.html" . }}{{ end }}
-        {{ if not .IsHome }}
+    {{ else }}
+        {{ $wide := or (eq .Layout "pixel-art") (eq .RelPermalink "/ink-game/") }}
+        <main class="shell reading{{ if $wide }} wide{{ end }}">
+            {{ partial "lair/links.html" . }}
+            <div class="page-body">
+                {{ if eq .Layout "pixel-art" }}
+                    <div class="pane wall"><div class="inside">{{ template "main" . }}</div></div>
+                {{ else }}
+                    {{ template "main" . }}
+                {{ end }}
             </div>
-        </div>
-        {{ end }}
-    </main>
+            {{ if not $wide }}{{ partial "lair/rail.html" . }}{{ end }}
+        </main>
+    {{ end }}
+    {{ partial "lair/footer.html" . }}
 </body>
-
 </html>

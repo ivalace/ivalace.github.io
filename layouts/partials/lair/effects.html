@@ -1,0 +1,35 @@
+<svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="heart" viewBox="0 0 13 12">
+      <path fill="#633561" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z"/>
+      <path fill="currentColor" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V2h1z"/>
+      <path fill="#fff" d="M2 3h1V2h2v1H3v2H2z"/>
+      <path fill="#6d2165" opacity=".3" d="M3 7h2v1h3V7h2V6h1V4h1v2h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3z"/>
+    </symbol>
+    <!-- Follow each sticker's transparent outline with a white paper edge. -->
+    <filter id="paper-edge" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="edge"/>
+      <feFlood flood-color="white"/>
+      <feComposite in2="edge" operator="in"/>
+      <feDropShadow dx="1" dy="2" stdDeviation="0" flood-color="#6e377b" flood-opacity=".45" result="paper"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="outline"/>
+      <feFlood flood-color="#87517e" flood-opacity=".85"/>
+      <feComposite in2="outline" operator="in" result="ink"/>
+      <feMerge><feMergeNode in="paper"/><feMergeNode in="ink"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <symbol id="star" viewBox="0 0 11 13">
+      <path fill="#975582" d="M5 0h1v2h1v2h1v1h2v1h1v1h-1v1H8v1H7v2H6v2H5v-2H4V9H3V8H1V7H0V6h1V5h2V4h1V2h1z"/>
+      <path fill="#ffff77" d="M5 2h1v3h1v1h3v1H7v1H6v3H5V8H4V7H1V6h3V5h1z"/>
+    </symbol>
+    <!-- Show the first cloud from Ivy's banner. Only the mint sky has less than 70% red. -->
+    <filter id="clear-mint" color-interpolation-filters="sRGB">
+      <feColorMatrix values="1 0 0 0 0
+                             0 1 0 0 0
+                             0 0 1 0 0
+                             6 0 0 0 -4.2"/>
+    </filter>
+    <symbol id="cloud" viewBox="40 46 300 186">
+      <image href="/social-preview.png" width="1200" height="630"/>
+    </symbol>
+  </defs>
+</svg>

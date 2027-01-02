@@ -1,0 +1,11 @@
+{{- /* Match each page to a piece of Ivy's Kōhi Café artwork. */ -}}
+{{- $icons := dict
+    "about" "sticker bow" "hire-me" "sticker case" "contact" "sticker phone"
+    "publications" "sprite trophy" "ink-game" "sticker lantern" "hoard" "sticker key"
+    "characters" "sticker devil" "locations" "sticker ticket" "races-creatures" "sticker reaper"
+    "items-and-vegetation" "sticker sprig" "creative-cauldron" "sprite pumpkin"
+    "writing-within-limits" "sprite hourglass" "tags" "sticker star-icon"
+    "games" "sticker controller" "life" "sticker sun" "sci-fi" "sticker saucer"
+    "storytelling" "sticker file" "television" "sticker television" "fantasy" "sprite ghost"
+    "pixel-art" "sticker camera" -}}
+<i class="{{ index $icons . | default "sprite news" }}" aria-hidden="true"></i>

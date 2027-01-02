@@ -1,0 +1,19 @@
+{{ $gallery := .Site.GetPage "/pixel-art" }}
+<section class="pane pick">
+    <h2><i class="sticker camera" aria-hidden="true"></i>Pixel pick</h2>
+    <i class="sticker decal ufo" aria-hidden="true"></i>
+    <div class="inside">
+        <button data-dir="-1" aria-label="Previous artwork">◀</button>
+        <div class="pictures" aria-live="polite">
+            {{ range $i, $title := slice "Annabel" "Catcus" "Shimaenaga" "Ghost Flower" "Relics" "Apple" "Cactus Ring" "Asgard" "Miniature Rupture" "Hammer strike" "Forge" "Thorge" }}
+                {{ range where $gallery.Params.artworks "title" $title }}
+                {{ $art := $gallery.Resources.GetMatch .image }}
+                <a href="/pixel-art/" title="Open the pixel art gallery" {{ if $i }}hidden{{ end }}>
+                    <img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" {{ if gt $art.Height $art.Width }}class="tall"{{ end }} alt="{{ .alt }}"><span>{{ .title }}</span>
+                </a>
+                {{ end }}
+            {{ end }}
+        </div>
+        <button data-dir="1" aria-label="Next artwork">▶</button>
+    </div>
+</section>

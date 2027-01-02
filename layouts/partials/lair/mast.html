@@ -1,0 +1,25 @@
+{{ $profile := .Site.GetPage "/sidebar" }}
+<header class="mast">
+    <div class="sky" aria-hidden="true">
+        {{ range seq 6 }}<svg class="cloud" filter="url(#clear-mint)"><use href="#cloud"/></svg>{{ end }}
+        {{ range seq 14 }}<svg class="glint"><use href="#star"/></svg>{{ end }}
+    </div>
+    <div class="shell">
+        <button class="day-switch" aria-label="Toggle night sky" aria-pressed="false" title="Day / night">
+            <span class="sticker sun" aria-hidden="true"></span><span>Tokyo <time id="clock"></time></span>
+        </button>
+        <h1><a class="logo" href="/">{{ .Site.Title }}</a></h1>
+        <nav aria-label="Main" class="tabs">
+            <a href="/posts/" data-archive {{ if eq .Section "posts" }}aria-current="true"{{ end }}><i class="sprite news" aria-hidden="true"></i>Blog</a>
+            <a href="/publications/" {{ if eq .RelPermalink "/publications/" }}aria-current="page"{{ end }}><i class="sprite trophy" aria-hidden="true"></i>Publications</a>
+            <a href="/pixel-art/" {{ if eq .Layout "pixel-art" }}aria-current="page"{{ end }}><i class="sticker camera" aria-hidden="true"></i>Pixel Art</a>
+            <a href="/ink-game/" {{ if eq .RelPermalink "/ink-game/" }}aria-current="page"{{ end }}><i class="sticker lantern" aria-hidden="true"></i>The Tavern</a>
+        </nav>
+        <a href="/about/" class="portrait" aria-label="About Ivy Lee">
+            <img src="{{ index $profile.Params "icon-path" }}" width="128" height="128" alt="">
+            <i class="sticker decal bow" aria-hidden="true"></i>
+        </a>
+        <i class="sticker decal sakura" aria-hidden="true"></i>
+        <i class="sticker decal notes" aria-hidden="true"></i>
+    </div>
+</header>

@@ -1,17 +1,14 @@
 {{ define "main" }}
-<div id="single-post">
-    <article>
-        <h2>{{ .Title }}</h2>
-
-        {{ .Content }}
-
-        <ul>
+<section class="pane paper hoard">
+    <h2>{{ partial "lair/icon.html" "hoard" }}{{ .Title }}</h2>
+    <i class="sticker decal star" aria-hidden="true"></i>
+    <div class="inside">
+        <div class="prose">{{ .Content }}</div>
+        <nav class="shelves" aria-label="{{ .Title }}">
             {{ range .RegularPages.ByWeight }}
-            <li>
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            </li>
+            <a href="{{ .RelPermalink }}">{{ partial "lair/icon.html" .File.ContentBaseName }}{{ .Title }}</a>
             {{ end }}
-        </ul>
-    </article>
-</div>
+        </nav>
+    </div>
+</section>
 {{ end }}

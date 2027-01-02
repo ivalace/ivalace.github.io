@@ -1,0 +1,38 @@
+{{ $post := eq .Section "posts" }}
+{{ $name := .File.ContentBaseName }}
+{{ $tavern := eq .RelPermalink "/ink-game/" }}
+<article class="pane paper {{ if $post }}journal{{ else if $tavern }}tavern{{ else }}{{ $name }}{{ end }}">
+    <h2>{{ partial "lair/icon.html" $name }}{{ .Title }}</h2>
+    {{ if not $tavern }}{{ partial "lair/decal.html" $name }}{{ end }}
+    <div class="inside">
+        {{ if $post }}
+        <div class="byline">
+            <span>{{ .Params.author }}</span>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            {{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+        </div>
+        {{ with .Params.summary }}<p class="dek">{{ . }}</p>{{ end }}
+        {{ end }}
+        {{ if eq .Section "hoard" }}<a class="back" href="/hoard/">← Lore Hoard</a>{{ end }}
+        {{ if .Fragments.Headings }}
+        <details class="compact-toc"><summary>On this page</summary>{{ replace .TableOfContents "id=\"TableOfContents\"" "" | safeHTML }}</details>
+        {{ end }}
+        <div class="prose" id="full-content">
+            {{ if $tavern }}
+                {{ replace .Content "<iframe " "<iframe title=\"Welcome to Motlier\" " | safeHTML }}
+            {{ else if eq $name "publications" }}
+                {{ $catalog := replaceRE `<li>On ([^:]+): <a href="([^"]+)">[^<]+</a></li>` `<li><a href="$2">On $1 ↗</a></li>` .Content }}
+                {{ replace $catalog "href=\"https://ivylee.ink/" "href=\"/" | safeHTML }}
+            {{ else }}
+                {{ replace .Content "href=\"https://ivylee.ink/" "href=\"/" | safeHTML }}
+            {{ end }}
+        </div>
+        {{ if $post }}
+        <nav class="neighbors" aria-label="Blog posts">
+            {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+            {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+        </nav>
+        {{ end }}
+        {{ if or $post .Fragments.Headings }}<a class="up" href="#top">↑ Back to top</a>{{ end }}
+    </div>
+</article>
